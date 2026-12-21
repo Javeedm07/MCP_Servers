@@ -344,10 +344,11 @@ async def get_my_profile() -> dict:
 
 
 if __name__ == "__main__":
-    host = urlparse(PUBLIC_URL).netloc
+    #host = urlparse(PUBLIC_URL).netloc
+    bind_host = os.environ.get("HOST", "0.0.0.0")
     mcp.run(
         transport="streamable-http",
-        host="127.0.0.1",
+        host=bind_host,
         port=PORT,
         # Needed when requests arrive via a tunnel/proxy with your public hostname.
         transport_security=TransportSecuritySettings(
