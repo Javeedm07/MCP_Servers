@@ -344,7 +344,7 @@ async def get_my_profile() -> dict:
 
 
 if __name__ == "__main__":
-    #host = urlparse(PUBLIC_URL).netloc
+    host = urlparse(PUBLIC_URL).netloc
     bind_host = os.environ.get("HOST", "0.0.0.0")
     mcp.run(
         transport="streamable-http",
